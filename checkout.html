@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQSGTWRKQY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BQSGTWRKQY');
+  </script>
+
+  <title>Checkout · TG!X LIVE</title>
+  <meta name="description" content="Secure checkout for TG!X LIVE events. Reserve your tickets and pay with Buy Now, Pay Later (BNPL), Bank Transfer, or E-Wallet." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Shared brand design system (colors, fonts, buttons) -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Checkout-specific components -->
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body class="ck-body">
+
+  <!-- HEADER -->
+  <header class="ck-header">
+    <div class="ck-header-wrap">
+      <a class="ck-brand h-display" id="ckBrand" href="index.html"></a>
+      <a class="ck-back" id="ckBackLink" href="index.html">← Back to event</a>
+      <span class="ck-secure"><span class="ck-lock" aria-hidden="true"></span>Secure checkout</span>
+    </div>
+  </header>
+
+  <main class="ck-main">
+    <div class="ck-grid">
+
+      <!-- LEFT · STEPS -->
+      <div class="ck-flowcol">
+
+        <!-- IMPORTANT INFORMATION — first thing the customer sees -->
+        <section class="ck-notice" aria-labelledby="ckNoticeTitle">
+          <div class="ck-notice-glow" aria-hidden="true"></div>
+          <div class="ck-notice-head">
+            <span class="ck-notice-ic" aria-hidden="true">i</span>
+            <h2 class="h-display" id="ckNoticeTitle">Important Information</h2>
+          </div>
+          <div class="ck-notice-body">
+            <p>This payment gateway is provided for fans who wish to purchase <strong>LEEHI ONLY Jakarta 2026</strong> tickets using eligible Buy Now, Pay Later (BNPL), Bank Transfer, or E-Wallet payment options.</p>
+            <p><strong>ROWONE</strong> remains the Official Ticketing Partner and Official Ticket Issuer for LEEHI ONLY Jakarta 2026. After your payment has been successfully confirmed and verified, your official event ticket will be issued through ROWONE.</p>
+            <p>Please note that ticket fulfilment is not instant and is subject to:</p>
+            <ul class="ck-notice-list">
+              <li>Ticket availability</li>
+              <li>Payment approval</li>
+              <li>Reservation verification by TG<span class="tgx-ex">!</span>X</li>
+              <li>Final ticket issuance by ROWONE</li>
+            </ul>
+            <p>Submitting a reservation through this gateway does not guarantee ticket allocation until your payment has been successfully completed and your reservation has been verified.</p>
+          </div>
+          <ul class="ck-trust" aria-label="Trust and security">
+            <li><span class="ck-trust-ic" aria-hidden="true"></span>Secure Reservation</li>
+            <li><span class="ck-trust-ic" aria-hidden="true"></span>Official TG<span class="tgx-ex">!</span>X Checkout</li>
+            <li><span class="ck-trust-ic" aria-hidden="true"></span>Official ROWONE Ticket Fulfilment</li>
+          </ul>
+        </section>
+
+        <!-- Event banner -->
+        <div class="ck-event">
+          <div class="ck-event-img" id="ckEventImg" aria-hidden="true"></div>
+          <div class="ck-event-body">
+            <div class="eyebrow">You're buying tickets to</div>
+            <h1 class="h-display" id="ckEventName"></h1>
+            <div class="ck-event-tour" id="ckEventTour"></div>
+            <div class="ck-event-meta" id="ckEventMeta"></div>
+          </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <section class="ck-step">
+          <div class="ck-step-head"><span class="ck-step-n">1</span><h2>Choose your tier</h2></div>
+          <div class="ck-tiers" id="ckTiers"></div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="ck-step">
+          <div class="ck-step-head"><span class="ck-step-n">2</span><h2>How many?</h2></div>
+          <div class="ck-qty">
+            <button type="button" class="ck-qty-btn" id="ckQtyMinus" aria-label="Decrease quantity">−</button>
+            <span class="ck-qty-val" id="ckQtyVal">1</span>
+            <button type="button" class="ck-qty-btn" id="ckQtyPlus" aria-label="Increase quantity">+</button>
+            <span class="ck-qty-hint" id="ckQtyHint">Max 8 per order</span>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="ck-step">
+          <div class="ck-step-head"><span class="ck-step-n">3</span><h2>Your details</h2></div>
+          <div class="ck-form">
+            <div class="ck-field">
+              <label for="ckBuyerName">Full Name (as in KTP / Passport) <i>*</i></label>
+              <input type="text" id="ckBuyerName" autocomplete="name" />
+              <small class="ck-err">Please enter your name exactly as shown on your KTP / Passport.</small>
+            </div>
+            <div class="ck-field">
+              <label for="ckBuyerEmail">Email Address <i>*</i></label>
+              <input type="email" id="ckBuyerEmail" autocomplete="email" inputmode="email" />
+              <small class="ck-err">Please enter a valid email — your e-ticket is sent here.</small>
+            </div>
+            <div class="ck-field">
+              <label for="ckBuyerPhone">WhatsApp Number <i>*</i></label>
+              <div class="ck-phone">
+                <select id="ckBuyerCode" class="ck-code" aria-label="Country calling code"></select>
+                <input type="tel" id="ckBuyerPhone" autocomplete="tel" inputmode="numeric" placeholder="812 3456 7890" />
+              </div>
+              <small class="ck-err">Please enter your WhatsApp number.</small>
+            </div>
+            <div class="ck-field">
+              <label for="ckBuyerKtp">Last 6 Digits of Your KTP <i>*</i></label>
+              <input type="text" id="ckBuyerKtp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
+              <small class="ck-err">Please enter the last 6 digits of your KTP.</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="ck-step">
+          <div class="ck-step-head"><span class="ck-step-n">4</span><h2>Payment method</h2></div>
+          <div class="ck-pay" id="ckPayMethods"></div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT · SUMMARY -->
+      <aside class="ck-summary">
+        <div class="ck-summary-card">
+          <div class="ck-summary-title">Order summary</div>
+          <div class="ck-summary-lines" id="ckSummaryLines"></div>
+          <div class="ck-addons" id="ckAddons"></div>
+          <div class="ck-summary-total">
+            <span>Total amount</span>
+            <span id="ckTotal"></span>
+          </div>
+          <button type="button" class="btn btn-gold ck-pay-btn" id="ckPay" disabled>
+            <span>Reserve &amp; Pay</span><span class="ck-pay-amt"></span>
+          </button>
+          <details class="ck-terms-wrap" id="ckTermsWrap">
+            <summary>Terms &amp; Conditions</summary>
+            <p class="ck-terms" id="ckTerms"></p>
+          </details>
+          <p class="ck-help" id="ckHelp"></p>
+          <p class="ck-summary-demo">Checkout V1 · Demo mode — no live payment is processed yet.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ck-foot">
+    <div class="ck-header-wrap">
+      <span id="ckFootBrand">Presented by TG<span class="tgx-ex">!</span>X</span>
+      <span>© <span id="ckYear"></span> TG!X · TG!X Checkout v1</span>
+    </div>
+  </footer>
+
+  <!-- PAYMENT DIALOG -->
+  <div class="ck-dialog" id="ckDialog" role="dialog" aria-modal="true" aria-label="Payment">
+    <div class="ck-dialog-panel">
+      <button class="ck-dialog-close" id="ckDialogClose" aria-label="Close">✕</button>
+      <div class="ck-dialog-body" id="ckDialogBody"></div>
+    </div>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
