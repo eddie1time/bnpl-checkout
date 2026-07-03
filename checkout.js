@@ -75,7 +75,7 @@ const CHECKOUT_CONFIG = {
   tickets: [
     {
       name: "EARLY BIRD",
-      price: 880000,
+      price: 800000,
       description: "The launch tier — now fully claimed.",
       label: "HIGH DEMAND",
       soldOut: true,
@@ -180,8 +180,8 @@ const CHECKOUT_CONFIG = {
   // CHANGE CONTACT DETAILS HERE
   //   whatsappNumber: international format, digits only (no +, spaces or dashes)
   // ─────────────────────────────────────────────────────────────────────────
-  whatsappNumber: "6281234567890",
-  supportEmail: "support@tgix.live",
+  whatsappNumber: "6281337391112",
+  supportEmail: "noy@gratindoex.com",
   defaultCallingCode: "+62",    // default country code for the WhatsApp field (Indonesia)
 
   // ─────────────────────────────────────────────────────────────────────────
